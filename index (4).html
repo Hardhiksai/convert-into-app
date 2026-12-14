@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>TechHelp — Technical Support Knowledge Base</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { brand: { 50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',900:'#172554' } },
+        boxShadow: { soft:'0 12px 35px rgba(15,23,42,.07)' }
+      }}
+    }
+  </script>
+  <style>
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .modal-open{overflow:hidden}
+    .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-blue-600 text-xl font-black text-white shadow-lg shadow-blue-600/20">T</span>
+        <span class="text-xl font-extrabold tracking-tight text-slate-900">TechHelp<span class="text-blue-600">.</span></span>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
+        <a class="hover:text-blue-600" href="#categories">Categories</a>
+        <a class="hover:text-blue-600" href="#knowledge">Knowledge Base</a>
+        <a class="hover:text-blue-600" href="#contact">Contact Support</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <span class="hidden items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 sm:flex"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Support resources online</span>
+        <button id="mobileMenuBtn" class="rounded-lg border border-slate-200 p-2 text-slate-600 md:hidden" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden border-t border-slate-100 bg-white px-5 py-3 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-semibold text-slate-600">
+        <a href="#categories">Categories</a><a href="#knowledge">Knowledge Base</a><a href="#contact">Contact Support</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Search -->
+  <section class="relative overflow-hidden bg-slate-950">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-950 via-slate-900 to-blue-800"></div>
+    <div class="absolute -right-24 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+    <div class="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-24">
+      <span class="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-blue-200">Technical Support Knowledge Base</span>
+      <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">How can we help you <span class="text-blue-300">today?</span></h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">Find clear, step-by-step solutions to common IT problems and get back to what matters.</p>
+      <form id="searchForm" class="mx-auto mt-9 flex max-w-2xl rounded-2xl bg-white p-2 shadow-2xl shadow-black/20">
+        <span class="hidden items-center pl-3 text-xl text-slate-400 sm:flex">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search passwords, Wi-Fi, printers..." class="min-w-0 flex-1 rounded-xl border-0 px-3 py-3.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:ring-0 sm:text-base" aria-label="Search knowledge base">
+        <button class="rounded-xl bg-blue-600 px-5 py-3 font-bold text-white transition hover:bg-blue-700 sm:px-7" type="submit">Search</button>
+      </form>
+      <p class="mt-4 text-xs text-slate-400">Popular searches: <button class="search-suggestion underline decoration-slate-500 underline-offset-4 hover:text-white" data-query="password">password reset</button> · <button class="search-suggestion underline decoration-slate-500 underline-offset-4 hover:text-white" data-query="wi-fi">Wi-Fi</button> · <button class="search-suggestion underline decoration-slate-500 underline-offset-4 hover:text-white" data-query="printer">printer</button></p>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <!-- Stats -->
+    <section class="-mt-8 relative z-10 grid gap-4 sm:grid-cols-3">
+      <div class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-soft"><span class="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-2xl">📚</span><div><p class="text-2xl font-black text-slate-900">06</p><p class="text-xs font-medium text-slate-500">Help articles</p></div></div>
+      <div class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-soft"><span class="grid h-12 w-12 place-items-center rounded-xl bg-violet-50 text-2xl">🗂️</span><div><p class="text-2xl font-black text-slate-900">04</p><p class="text-xs font-medium text-slate-500">Support categories</p></div></div>
+      <div class="flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-soft"><span class="grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-2xl">🌐</span><div><p class="text-2xl font-black text-slate-900">24/7</p><p class="text-xs font-medium text-slate-500">Self-service access</p></div></div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="scroll-mt-24 pt-16">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-600">Explore support</p><h2 class="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Browse by category</h2><p class="mt-2 text-sm text-slate-500">Choose a topic to find the right troubleshooting guide.</p></div>
+        <button id="showAll" class="text-sm font-bold text-blue-600 hover:text-blue-800">View all guides →</button>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <button data-category="Accounts" class="category-card group rounded-2xl border border-slate-200 bg-white p-5 text-left transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-soft"><span class="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-2xl group-hover:bg-blue-100">🔐</span><h3 class="mt-4 font-extrabold text-slate-900">Accounts & Passwords</h3><p class="mt-1 text-sm text-slate-500">Login, access and password help</p></button>
+        <button data-category="Network" class="category-card group rounded-2xl border border-slate-200 bg-white p-5 text-left transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-soft"><span class="grid h-12 w-12 place-items-center rounded-xl bg-cyan-50 text-2xl group-hover:bg-cyan-100">📶</span><h3 class="mt-4 font-extrabold text-slate-900">Network & Wi-Fi</h3><p class="mt-1 text-sm text-slate-500">Internet and connection issues</p></button>
+        <button data-category="Hardware" class="category-card group rounded-2xl border border-slate-200 bg-white p-5 text-left transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-soft"><span class="grid h-12 w-12 place-items-center rounded-xl bg-amber-50 text-2xl group-hover:bg-amber-100">🖥️</span><h3 class="mt-4 font-extrabold text-slate-900">Hardware & Devices</h3><p class="mt-1 text-sm text-slate-500">Computer and printer support</p></button>
+        <button data-category="Software" class="category-card group rounded-2xl border border-slate-200 bg-white p-5 text-left transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-soft"><span class="grid h-12 w-12 place-items-center rounded-xl bg-violet-50 text-2xl group-hover:bg-violet-100">💿</span><h3 class="mt-4 font-extrabold text-slate-900">Software & Applications</h3><p class="mt-1 text-sm text-slate-500">Apps, updates and performance</p></button>
+      </div>
+    </section>
+
+    <!-- Knowledge base -->
+    <section id="knowledge" class="scroll-mt-24 pt-16">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-600">Knowledge base</p><h2 class="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Popular troubleshooting guides</h2><p id="guideSubtitle" class="mt-2 text-sm text-slate-500">Practical solutions for frequently reported IT problems.</p></div>
+        <span id="resultCount" class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600">6 guides</span>
+      </div>
+      <div id="guideGrid" class="grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+    </section>
+
+    <!-- Contact callout -->
+    <section id="contact" class="mt-16 scroll-mt-24 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 to-indigo-700 p-7 text-white shadow-xl shadow-blue-900/10 sm:p-10">
+      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div class="max-w-xl"><span class="text-xs font-bold uppercase tracking-[.16em] text-blue-200">We're here to help</span><h2 class="mt-2 text-2xl font-black sm:text-3xl">Still need a hand?</h2><p class="mt-3 text-sm leading-6 text-blue-100">Can't find the answer? Send the IT support team a message with details of the issue you're experiencing.</p></div>
+        <button id="contactBtn" class="shrink-0 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-blue-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50">Contact IT Support <span class="ml-2">→</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-7 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <p><span class="font-extrabold text-slate-800">TechHelp.</span> Technical Support Knowledge Base</p><p>University project prototype · © 2026 TechHelp</p>
+    </div>
+  </footer>
+
+  <!-- Article modal -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4"><div><span id="modalTag" class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700"></span><h2 id="modalTitle" class="mt-4 text-2xl font-black tracking-tight text-slate-900"></h2></div><button data-close="guideModal" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-slate-100 text-xl text-slate-600 hover:bg-slate-200" aria-label="Close">×</button></div>
+      <p id="modalSummary" class="mt-3 text-sm leading-6 text-slate-600"></p><h3 class="mt-7 font-extrabold text-slate-900">Step-by-step instructions</h3><ol id="modalSteps" class="mt-3 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-700"></ol><div class="mt-6 rounded-xl border-l-4 border-blue-500 bg-blue-50 p-4 text-sm text-blue-900"><strong>Important:</strong> <span id="modalNote"></span></div>
+    </div>
+  </div>
+
+  <!-- Support form modal -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between"><div><p class="text-xs font-bold uppercase tracking-widest text-blue-600">Support request</p><h2 id="contactTitle" class="mt-2 text-2xl font-black text-slate-900">Contact IT Support</h2><p class="mt-2 text-sm text-slate-500">Tell us a little about the problem.</p></div><button data-close="contactModal" class="grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-xl text-slate-600 hover:bg-slate-200" aria-label="Close">×</button></div>
+      <form id="supportForm" class="mt-6 space-y-4">
+        <div><label for="fullName" class="mb-1.5 block text-xs font-bold text-slate-700">Your name</label><input id="fullName" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50" placeholder="Enter your name"></div>
+        <div><label for="email" class="mb-1.5 block text-xs font-bold text-slate-700">Email address</label><input id="email" type="email" required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50" placeholder="name@example.com"></div>
+        <div><label for="issueType" class="mb-1.5 block text-xs font-bold text-slate-700">Issue category</label><select id="issueType" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500"><option>Accounts & Passwords</option><option>Network & Wi-Fi</option><option>Hardware & Devices</option><option>Software & Applications</option><option>Other</option></select></div>
+        <div><label for="issueDetails" class="mb-1.5 block text-xs font-bold text-slate-700">Issue description</label><textarea id="issueDetails" required rows="4" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-50" placeholder="Describe the issue and any error message..."></textarea></div>
+        <button type="submit" class="w-full rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-extrabold text-white hover:bg-blue-700">Prepare support request</button>
+        <p id="formSuccess" class="hidden rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">Demo only: the request is validated, but no ticket was sent because a backend is not connected.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const articles = [
+      {id:1,title:"How to reset your account password",category:"Accounts",time:"3 min read",summary:"Recover access when you have forgotten your password or need to change it.",steps:["Open your organisation's official sign-in page.","Select “Forgot password?” or “Reset password”.","Verify your identity using the registered email or phone number.","Create a strong, unique password and confirm the change.","Sign in again and update the password on any device where it was saved."],note:"Never share your password or verification code with anyone."},
+      {id:2,title:"Fixing common Wi-Fi connection problems",category:"Network",time:"4 min read",summary:"Troubleshoot a device that cannot connect to a wireless network.",steps:["Check that Wi-Fi is switched on and airplane mode is off.","Confirm that you selected the correct network name (SSID).","Move closer to the router or access point.","Restart your device and, if permitted, the router.","Forget the network, reconnect and enter the password again."],note:"If several devices are disconnected, the issue may be with the router or internet service."},
+      {id:3,title:"What to do when your computer is running slowly",category:"Hardware",time:"5 min read",summary:"Improve performance and identify common causes of a slow computer.",steps:["Save your work and restart the computer.","Close applications and browser tabs you are not using.","Check available storage and remove files you no longer need.","Install approved operating-system and application updates.","Run your organisation's approved security scan."],note:"Do not uninstall security tools or delete system files to improve speed."},
+      {id:4,title:"Troubleshooting a printer that will not print",category:"Hardware",time:"4 min read",summary:"Check printer connectivity, paper, ink and the print queue.",steps:["Make sure the printer is powered on and shows no error light.","Check paper, ink or toner, and close all printer covers.","Confirm that your computer is connected to the correct printer.","Open the print queue and clear any stuck jobs.","Restart the printer and try printing a test page."],note:"For a shared office printer, check with IT before changing network settings."},
+      {id:5,title:"Resolving application installation and update issues",category:"Software",time:"5 min read",summary:"Work through safe checks when an application will not install or update.",steps:["Check that your device meets the application's requirements.","Confirm that you have a stable internet connection.","Restart the device and retry the update.","Use only the official company portal or application website.","Record any error code and contact IT if the issue continues."],note:"Avoid downloading installers from unknown websites."},
+      {id:6,title:"Basic steps to protect your device from malware",category:"Software",time:"4 min read",summary:"Follow essential security practices to reduce the risk of malware.",steps:["Keep your operating system and applications up to date.","Use approved antivirus or endpoint protection software.","Do not open unexpected attachments or suspicious links.","Use strong, unique passwords and multi-factor authentication.","Report unusual pop-ups, files or device behaviour to IT promptly."],note:"If you suspect a device is infected, follow your organisation's incident-reporting process."}
+    ];
+    const labels={Accounts:"Accounts & Passwords",Network:"Network & Wi-Fi",Hardware:"Hardware & Devices",Software:"Software & Applications"};
+    const icons={Accounts:"🔐",Network:"📶",Hardware:"🖥️",Software:"💿"};
+    let activeCategory="All", searchTerm="";
+    const grid=document.getElementById("guideGrid");
+    function renderArticles(){
+      const results=articles.filter(a=>(activeCategory==="All"||a.category===activeCategory)&&(`${a.title} ${a.summary} ${labels[a.category]}`).toLowerCase().includes(searchTerm.toLowerCase()));
+      grid.innerHTML=results.length?results.map(a=>`
+        <article class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-soft">
+          <div class="flex items-center justify-between"><span class="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-extrabold text-blue-700">${labels[a.category]}</span><span class="text-xl">${icons[a.category]}</span></div>
+          <h3 class="mt-5 text-lg font-extrabold leading-snug text-slate-900">${a.title}</h3><p class="mt-2 flex-1 text-sm leading-6 text-slate-500">${a.summary}</p>
+          <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4"><span class="text-xs font-medium text-slate-400">◷ ${a.time}</span><button data-article="${a.id}" class="text-sm font-extrabold text-blue-600 hover:text-blue-800">Read guide →</button></div>
+        </article>`).join(""):`<div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><p class="font-extrabold text-slate-800">No guides found</p><p class="mt-2 text-sm text-slate-500">Try another search term or view all guides.</p></div>`;
+      document.getElementById("resultCount").textContent=`${results.length} ${results.length===1?"guide":"guides"}`;
+      document.getElementById("guideSubtitle").textContent=activeCategory==="All"?"Practical solutions for frequently reported IT problems.":`Showing guides in ${labels[activeCategory]}.`;
+      document.querySelectorAll(".category-card").forEach(b=>b.classList.toggle("ring-2",b.dataset.category===activeCategory));
+      document.querySelectorAll(".category-card").forEach(b=>b.classList.toggle("ring-blue-500",b.dataset.category===activeCategory));
+    }
+    function showModal(id){const el=document.getElementById(id);el.classList.remove("hidden");el.classList.add("flex");document.body.classList.add("modal-open");}
+    function hideModal(id){const el=document.getElementById(id);el.classList.add("hidden");el.classList.remove("flex");if(!document.querySelector(".fixed.inset-0.z-50.flex"))document.body.classList.remove("modal-open");}
+    function openArticle(id){
+      const a=articles.find(x=>x.id===id);if(!a)return;
+      document.getElementById("modalTitle").textContent=a.title;
+      document.getElementById("modalTag").textContent=labels[a.category];
+      document.getElementById("modalSummary").textContent=a.summary;
+      document.getElementById("modalNote").textContent=a.note;
+      const list=document.getElementById("modalSteps");list.innerHTML="";
+      a.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.appendChild(li);});
+      showModal("guideModal");
+    }
+    document.querySelectorAll(".category-card").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;searchTerm="";document.getElementById("searchInput").value="";renderArticles();document.getElementById("knowledge").scrollIntoView({behavior:"smooth"});}));
+    document.getElementById("showAll").addEventListener("click",()=>{activeCategory="All";searchTerm="";document.getElementById("searchInput").value="";renderArticles();});
+    document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=document.getElementById("searchInput").value.trim();activeCategory="All";renderArticles();document.getElementById("knowledge").scrollIntoView({behavior:"smooth"});});
+    document.querySelectorAll(".search-suggestion").forEach(b=>b.addEventListener("click",()=>{document.getElementById("searchInput").value=b.dataset.query;searchTerm=b.dataset.query;activeCategory="All";renderArticles();document.getElementById("knowledge").scrollIntoView({behavior:"smooth"});}));
+    grid.addEventListener("click",e=>{const b=e.target.closest("[data-article]");if(b)openArticle(Number(b.dataset.article));});
+    document.getElementById("contactBtn").addEventListener("click",()=>showModal("contactModal"));
+    document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>hideModal(b.dataset.close)));
+    document.querySelectorAll(".fixed.inset-0.z-50").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)hideModal(m.id);}));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".fixed.inset-0.z-50.flex").forEach(m=>hideModal(m.id));});
+    document.getElementById("supportForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("formSuccess").classList.remove("hidden");});
+    document.getElementById("mobileMenuBtn").addEventListener("click",()=>document.getElementById("mobileMenu").classList.toggle("hidden"));
+    document.getElementById("mobileMenu").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mobileMenu").classList.add("hidden")));
+    renderArticles();
+  </script>
+</body>
+</html>
